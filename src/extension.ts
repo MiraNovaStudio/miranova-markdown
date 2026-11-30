@@ -2,6 +2,7 @@
 import * as vscode from 'vscode';
 import { activateHeadingDecorations } from './headingDecorations';
 import { isPreviewActive, showPreview, showSource } from './previewManager';
+import { activateSpellChecker } from './spellChecker';
 
 let previewButton: vscode.StatusBarItem;
 
@@ -31,6 +32,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   // Activate heading decorations for source mode
   activateHeadingDecorations(context);
+  activateSpellChecker(context);
 
   // Hide VS Code's built-in markdown preview button
   vscode.commands.executeCommand('setContext', 'hasCustomMarkdownPreview', true);

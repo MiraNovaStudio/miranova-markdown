@@ -1,10 +1,10 @@
 # MiraNova Markdown
 
-A markdown extension for VS Code and Cursor with enhanced heading decorations, syntax highlighting in the preview with Prism.js, lyric fence support, and support for output blocks.
+A markdown extension for VS Code and Cursor with enhanced heading decorations, syntax highlighting in the preview with Prism.js, lyric fence support, spell checking, and support for output blocks.
 
-## Version
+## Version test version
 
-0.5.5
+0.6.1
 
 ## Features
 
@@ -35,9 +35,18 @@ Preview headings get generated `id` anchors so links like `[Installing](#1-insta
 - Plain fenced blocks (``` without a language) use the standard light code block style
 - ` ```output ` blocks use a dark terminal-style theme with an `Output` header bar
 
+### Spelling
+
+Unknown words are underlined as you edit. Open the lightbulb on a word for replacements, or click the spelling count in the status bar to review the file.
+
+- Suggestions come from cspell
+- Right-click a flagged word to add it to the workspace `cspell.json`, or to your own dictionary
+- Lyric fences are checked
+- Code fences, output blocks, inline code, and links are skipped
+
 ### Enhanced Heading Display
 
-Headings are visually distinct in source mode with bold styling and scaled font sizes:
+Headings are visually distinct in source mode. H1–H3 are drawn larger, and drop to the normal size while the cursor is on that line.
 
 - **H1** - Bold, 1.6em
 - **H2** - Bold, 1.4em

@@ -31,13 +31,13 @@ This compiles TypeScript and packages the extension into `miranova-markdown-<ver
 ## Install Locally
 
 ```bash
-code --install-extension miranova-markdown-0.5.5.vsix
+code --install-extension miranova-markdown-0.6.1.vsix
 ```
 
 For Cursor:
 
 ```bash
-cursor --install-extension miranova-markdown-0.5.5.vsix
+cursor --install-extension miranova-markdown-0.6.1.vsix
 ```
 
 ## Packaging Details

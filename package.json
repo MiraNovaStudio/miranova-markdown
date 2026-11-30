@@ -1,8 +1,8 @@
 {
   "name": "miranova-markdown",
   "displayName": "MiraNova Markdown",
-  "description": "Single-pane Markdown preview with code block syntax highlighting.",
-  "version": "0.5.5",
+  "description": "Single-pane Markdown preview with code block syntax highlighting and spell checking.",
+  "version": "0.6.1",
   "publisher": "miranovastudio",
   "author": "MiraNova Studio",
   "icon": "icon.png",
@@ -44,8 +44,31 @@
         "command": "miraMarkdown.closePreview",
         "title": "MiraNova Markdown: Close Preview",
         "icon": "$(close)"
+      },
+      {
+        "command": "miraMarkdown.showSpelling",
+        "title": "MiraNova Markdown: Review Spelling",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "miraMarkdown.addWordToWorkspace",
+        "title": "Add to Workspace Dictionary"
+      },
+      {
+        "command": "miraMarkdown.addWordToUser",
+        "title": "Add to Your Dictionary"
       }
     ],
+    "configuration": {
+      "title": "MiraNova Markdown",
+      "properties": {
+        "miraMarkdown.spellCheck.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Underline unknown words in Markdown and offer corrections."
+        }
+      }
+    },
     "menus": {
       "editor/title": [
         {
@@ -59,6 +82,18 @@
           "command": "miraMarkdown.closePreview",
           "when": "webviewId == miraMarkdown.preview",
           "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "miraMarkdown.addWordToWorkspace",
+          "when": "editorTextFocus && editorLangId == markdown && miraMarkdown.spellingWord",
+          "group": "mira@1"
+        },
+        {
+          "command": "miraMarkdown.addWordToUser",
+          "when": "editorTextFocus && editorLangId == markdown && miraMarkdown.spellingWord",
+          "group": "mira@2"
         }
       ]
     },
@@ -91,6 +126,7 @@
     "typescript": "^5.7.0"
   },
   "dependencies": {
+    "cspell-lib": "^10.6.0",
     "markdown-it": "^14.1.0",
     "prismjs": "^1.30.0"
   }
